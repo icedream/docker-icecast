@@ -1,0 +1,22 @@
+name: Alpine Docker image build
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'testing'
+      - '[0-9]+'
+      - '[0-9]+.[0-9]+'
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  docker:
+    uses: ./.github/workflows/docker.yml
+    with:
+      dockerfile: Dockerfile
+      suffix: -alpine
+      is_default_flavor: false
+    secrets:
+      dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
